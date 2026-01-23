@@ -1,0 +1,41 @@
+{
+  "name": "shredrunner",
+  "private": true,
+  "version": "10.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check:js": "node scripts/check-js.mjs",
+    "fetch-assets": "node scripts/fetch-cc0-assets.mjs",
+    "validate": "npm run check:js && node scripts/validate-project.mjs && node scripts/validate-v5.mjs && node scripts/validate-v6.mjs && node scripts/validate-v9.mjs && node scripts/validate-v10.mjs && node scripts/validate-after-rain.mjs && node scripts/validate-document-world.mjs && node scripts/validate-slide-pose.mjs && npm run contracts:test",
+    "validate:pose": "node scripts/validate-slide-pose.mjs",
+    "contracts:compile": "node scripts/run-hardhat.mjs build",
+    "contracts:test": "node scripts/run-hardhat.mjs test mocha",
+    "contracts:coverage": "node scripts/run-hardhat.mjs test mocha --coverage",
+    "contracts:deploy": "node scripts/run-hardhat.mjs run scripts/deploy-rush-token.js",
+    "contracts:season": "node scripts/run-hardhat.mjs run scripts/configure-rush-season.js",
+    "contracts:sign-receipt": "node scripts/sign-run-receipt.js",
+    "audit:prod": "npm audit --omit=dev --audit-level=moderate"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@walletconnect/ethereum-provider": "2.23.10",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
+    "@nomicfoundation/hardhat-ethers": "^4.0.15",
+    "@nomicfoundation/hardhat-ethers-chai-matchers": "^3.0.11",
+    "@nomicfoundation/hardhat-mocha": "^3.0.21",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.11",
+    "chai": "^6.2.2",
+    "ethers": "^6.17.0",
+    "hardhat": "^3.11.1",
+    "mocha": "^11.7.6",
+    "rollup-plugins-polyfills-rode": "^0.13.0",
+    "solc": "0.8.28",
+    "vite": "^7.0.0"
+  }
+}
